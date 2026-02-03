@@ -1,0 +1,2 @@
+-- Superseded by 2026* migrations
+-- Content removed to fix build order issue where profiles table did not exist yet.

@@ -5,6 +5,7 @@ import Dashboard from './Dashboard';
 const Index = () => {
   const { user, loading } = useAuth();
 
+
   if (loading) {
     return (
       <div className="flex min-h-screen items-center justify-center">
@@ -13,11 +14,7 @@ const Index = () => {
     );
   }
 
-  if (!user) {
-    return <Navigate to="/auth" replace />;
-  }
-
-  return <Dashboard />;
+  return <Navigate to="/projects" replace />;
 };
 
 export default Index;

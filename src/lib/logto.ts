@@ -7,4 +7,5 @@ export const logtoConfig: LogtoConfig = {
         UserScope.Email,
         UserScope.Profile,
     ],
+    resources: [import.meta.env.VITE_SUPABASE_URL || 'https://hptwbovlxogxuhyawddg.supabase.co'],
 };

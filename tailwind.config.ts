@@ -15,8 +15,12 @@ export default {
     extend: {
       fontFamily: {
         sans: ['"Helvetica Neue"', 'Helvetica', 'Arial', 'sans-serif'],
+        brand: ["Space Grotesk", "sans-serif"],
+        helvetica: ["Inter", "sans-serif"],
       },
       colors: {
+        white: "#fafafa",
+        black: "#080808",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
@@ -60,6 +64,11 @@ export default {
           border: "hsl(var(--sidebar-border))",
           ring: "hsl(var(--sidebar-ring))",
         },
+        status: {
+          error: "#EF4444",
+          warning: "#F59E0B",
+          success: "#10B981",
+        },
       },
       borderRadius: {
         lg: "var(--radius)",
@@ -75,10 +84,17 @@ export default {
           from: { height: "var(--radix-accordion-content-height)" },
           to: { height: "0" },
         },
+        "campaign-confetti": {
+          "0%": { opacity: "0", transform: "scale(0.3)" },
+          "25%": { opacity: "1", transform: "scale(1)" },
+          "75%": { opacity: "1", transform: "scale(1)" },
+          "100%": { opacity: "0", transform: "scale(0.6)" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+        "campaign-confetti": "campaign-confetti 1.2s ease-out forwards",
       },
     },
   },

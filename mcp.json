@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "supabase": {
+      "type": "stdio",
+      "command": "/opt/homebrew/bin/npx",
+      "args": [
+        "-y",
+        "@supabase/mcp-server-supabase@latest",
+        "--project-ref=hptwbovlxogxuhyawddg"
+      ],
+      "env": {
+        "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin",
+        "SUPABASE_ACCESS_TOKEN": "sbp_feaf2db18fd57e2963a48588a37960343bc7aaec"
+      }
+    }
+  }
+}

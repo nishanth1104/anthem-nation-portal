@@ -8,7 +8,7 @@ export function Header() {
     <header className="border-b border-border">
       <div className="container flex h-16 items-center justify-between">
         <Link to="/" className="text-lg font-medium tracking-tight">
-          Anthem Nation
+          <span className="font-brand">Anthem Agency</span>
         </Link>
         
         <nav className="flex items-center gap-8">
