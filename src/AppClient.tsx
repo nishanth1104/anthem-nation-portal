@@ -1,4 +1,5 @@
 
+import * as Sentry from "@sentry/react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -6,6 +7,8 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider } from "@/contexts/AuthContext";
 import ProtectedRoute from "@/components/ProtectedRoute";
+
+const SentryRoutes = Sentry.withSentryReactRouterV6Routing(Routes);
 import Auth from "./pages/Auth";
 import AuthCallback from "./pages/AuthCallback";
 import CheckEmail from "./pages/CheckEmail";
@@ -23,6 +26,11 @@ import Subscription from "./pages/Subscription";
 import Profile from "./pages/account/Profile";
 import Settings from "./pages/Settings";
 import Account from "./pages/Account";
+import Calendar from "./pages/Calendar";
+import BrandKit from "./pages/BrandKit";
+import Performance from "./pages/Performance";
+import Templates from "./pages/Templates";
+import SocialPosts from "./pages/SocialPosts";
 
 const queryClient = new QueryClient();
 
@@ -33,7 +41,7 @@ const AppClient = () => (
             <Sonner />
             <BrowserRouter>
                 <AuthProvider>
-                    <Routes>
+                    <SentryRoutes>
                         <Route path="/" element={<ProtectedRoute><Projects /></ProtectedRoute>} />
                         <Route path="/auth" element={<Auth />} />
                         <Route path="/auth/callback" element={<AuthCallback />} />
@@ -52,11 +60,18 @@ const AppClient = () => (
                         <Route path="/account" element={<ProtectedRoute><Account /></ProtectedRoute>} />
                         <Route path="/account/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
 
+                        {/* New Feature Routes */}
+                        <Route path="/calendar" element={<ProtectedRoute><Calendar /></ProtectedRoute>} />
+                        <Route path="/brand-kit" element={<ProtectedRoute><BrandKit /></ProtectedRoute>} />
+                        <Route path="/performance" element={<ProtectedRoute><Performance /></ProtectedRoute>} />
+                        <Route path="/templates" element={<ProtectedRoute><Templates /></ProtectedRoute>} />
+                        <Route path="/social-posts" element={<ProtectedRoute><SocialPosts /></ProtectedRoute>} />
+
                         {/* Catch all to handle legacy or admin routes by redirecting or showing 404 */}
                         <Route path="/admin" element={<NotFound />} />
                         <Route path="/editor/*" element={<NotFound />} />
                         <Route path="*" element={<NotFound />} />
-                    </Routes>
+                    </SentryRoutes>
                 </AuthProvider>
             </BrowserRouter>
         </TooltipProvider>

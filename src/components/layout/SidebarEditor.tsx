@@ -6,6 +6,8 @@ import {
     Bell,
     BarChart2,
     Settings,
+    BarChart3,
+    Workflow,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
@@ -25,9 +27,11 @@ export function SidebarEditor({ className }: SidebarProps) {
     const navItems = [
         { label: 'Dashboard', icon: LayoutGrid, path: '/' },
         { label: 'Projects', icon: Folder, path: '/projects' },
-        { label: 'Users', icon: Users, path: '/admin' },
+        { label: 'Users', icon: Users, path: '/admin', adminOnly: true },
         { label: 'Alerts', icon: Bell, path: '/alerts' },
         { label: 'Analytics', icon: BarChart2, path: '/analytics' },
+        { label: 'Advanced Analytics', icon: BarChart3, path: '/admin/analytics', adminOnly: true },
+        { label: 'Automations', icon: Workflow, path: '/admin/automations', adminOnly: true },
         { label: 'Settings', icon: Settings, path: '/settings' },
     ];
 
@@ -41,22 +45,24 @@ export function SidebarEditor({ className }: SidebarProps) {
 
                 {/* Nav Items */}
                 <div className="flex-1 px-2 space-y-1">
-                    {navItems.map((item) => (
-                        <Button
-                            key={item.path}
-                            variant="ghost"
-                            className={cn(
-                                "w-full justify-start h-12 gap-3 transition-all rounded-none font-bold uppercase text-[10px] tracking-widest",
-                                isActive(item.path)
-                                    ? "bg-black text-white hover:bg-black hover:text-white"
-                                    : "text-gray-500 hover:text-gray-900 hover:bg-gray-50"
-                            )}
-                            onClick={() => navigate(item.path)}
-                        >
-                            <item.icon className={cn("h-4 w-4", isActive(item.path) ? "text-white" : "text-gray-400")} />
-                            {item.label}
-                        </Button>
-                    ))}
+                    {navItems
+                        .filter((item) => !item.adminOnly || profile?.role === 'admin')
+                        .map((item) => (
+                            <Button
+                                key={item.path}
+                                variant="ghost"
+                                className={cn(
+                                    "w-full justify-start h-12 gap-3 transition-all rounded-none font-bold uppercase text-[10px] tracking-widest",
+                                    isActive(item.path)
+                                        ? "bg-black text-white hover:bg-black hover:text-white"
+                                        : "text-gray-500 hover:text-gray-900 hover:bg-gray-50"
+                                )}
+                                onClick={() => navigate(item.path)}
+                            >
+                                <item.icon className={cn("h-4 w-4", isActive(item.path) ? "text-white" : "text-gray-400")} />
+                                {item.label}
+                            </Button>
+                        ))}
                 </div>
 
                 {/* Bottom Profile */}

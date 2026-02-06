@@ -91,6 +91,14 @@ export const PLAN_PRICING = {
 // Included: Song/Tune 30 min/week, Anthem 60 min/week
 // $2/min 31–60, $1.50/min 61–120, $1/min 121+
 export function calculateSourceLengthOverage(sourceMinutes: number, planId: PlanId): number {
+  // Validation
+  if (sourceMinutes < 0 || !Number.isFinite(sourceMinutes)) {
+    throw new Error('Invalid source minutes: must be a non-negative finite number');
+  }
+  if (!['song', 'tune', 'anthem'].includes(planId)) {
+    throw new Error(`Invalid plan ID: ${planId}`);
+  }
+
   const limit = planId === 'anthem' ? 60 : 30;
   if (sourceMinutes <= limit) return 0;
   const overage = sourceMinutes - limit;
@@ -110,6 +118,14 @@ export function calculateOverageEstimate(estMinutes: number, planLimit: number):
 // Distribution add-on: $10 per clip per platform (linear)
 export const DISTRIBUTION_RATE_PER_CLIP_PER_PLATFORM = 10;
 export function distributionCost(clipsPerMonth: number, platformCount: number): number {
+  // Validation
+  if (clipsPerMonth < 0 || !Number.isFinite(clipsPerMonth)) {
+    throw new Error('Invalid clips per month: must be a non-negative finite number');
+  }
+  if (platformCount < 0 || !Number.isFinite(platformCount)) {
+    throw new Error('Invalid platform count: must be a non-negative finite number');
+  }
+
   return clipsPerMonth * platformCount * DISTRIBUTION_RATE_PER_CLIP_PER_PLATFORM;
 }
 
@@ -162,6 +178,29 @@ export interface PaymentMatrixOutput {
 }
 
 export function computePaymentMatrix(inputs: PaymentMatrixInputs): PaymentMatrixOutput {
+  // Validation
+  if (!['song', 'tune', 'anthem'].includes(inputs.planId)) {
+    throw new Error(`Invalid plan ID: ${inputs.planId}`);
+  }
+  if (inputs.clipsThisWeek < 0 || !Number.isFinite(inputs.clipsThisWeek)) {
+    throw new Error('Invalid clips this week: must be a non-negative finite number');
+  }
+  if (inputs.platformCount < 0 || !Number.isFinite(inputs.platformCount)) {
+    throw new Error('Invalid platform count: must be a non-negative finite number');
+  }
+  if (inputs.sourceMinutesThisWeek < 0 || !Number.isFinite(inputs.sourceMinutesThisWeek)) {
+    throw new Error('Invalid source minutes: must be a non-negative finite number');
+  }
+  if (!['basic', 'enhanced', 'premium'].includes(inputs.editComplexity)) {
+    throw new Error(`Invalid edit complexity: ${inputs.editComplexity}`);
+  }
+  if (inputs.rushClips24h < 0 || !Number.isFinite(inputs.rushClips24h)) {
+    throw new Error('Invalid rush clips 24h: must be a non-negative finite number');
+  }
+  if (inputs.rushClips48h < 0 || !Number.isFinite(inputs.rushClips48h)) {
+    throw new Error('Invalid rush clips 48h: must be a non-negative finite number');
+  }
+
   const plan = PLAN_PRICING[inputs.planId];
   const clipIncluded = plan.clipsPerWeek;
   const clipOverage = Math.max(0, inputs.clipsThisWeek - clipIncluded);

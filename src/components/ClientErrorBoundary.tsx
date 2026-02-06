@@ -1,4 +1,6 @@
 import { Component, type ReactNode } from "react";
+import { logger } from "@/lib/logger";
+import { getErrorMessage } from "@/lib/errorHandling";
 
 interface Props {
   children: ReactNode;
@@ -20,7 +22,9 @@ export class ClientErrorBoundary extends Component<Props, State> {
   }
 
   componentDidCatch(error: Error, info: React.ErrorInfo) {
-    console.error("Client portal error:", error, info.componentStack);
+    logger.error("Client portal error:", error, {
+      componentStack: info.componentStack,
+    });
   }
 
   render() {
@@ -35,7 +39,7 @@ export class ClientErrorBoundary extends Component<Props, State> {
               The client portal couldn’t load. Check the browser console for details.
             </p>
             <pre className="text-xs bg-gray-100 p-4 overflow-auto max-h-32 border border-gray-200 mb-4">
-              {this.state.error.message}
+              {getErrorMessage(this.state.error)}
             </pre>
             <button
               type="button"

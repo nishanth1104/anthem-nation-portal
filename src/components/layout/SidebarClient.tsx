@@ -7,7 +7,12 @@ import {
     Receipt,
     CreditCard,
     Terminal,
-    Shield
+    Shield,
+    Calendar,
+    Palette,
+    TrendingUp,
+    LayoutTemplate,
+    Send
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
@@ -69,6 +74,65 @@ export function SidebarClient({ className }: SidebarProps) {
                         >
                             <Layers className="mr-2 h-4 w-4" />
                             Media
+                        </Button>
+                    </div>
+
+                    <div className="space-y-1 mt-8">
+                        <p className="px-4 text-xs font-semibold uppercase text-gray-400 mb-2">Features</p>
+                        <Button
+                            variant="ghost"
+                            className={cn(
+                                "w-full justify-start text-gray-300 hover:text-white hover:bg-white/10",
+                                isActive('/calendar') && "bg-white/10 text-white"
+                            )}
+                            onClick={() => navigate('/calendar')}
+                        >
+                            <Calendar className="mr-2 h-4 w-4" />
+                            Content Calendar
+                        </Button>
+                        <Button
+                            variant="ghost"
+                            className={cn(
+                                "w-full justify-start text-gray-300 hover:text-white hover:bg-white/10",
+                                isActive('/brand-kit') && "bg-white/10 text-white"
+                            )}
+                            onClick={() => navigate('/brand-kit')}
+                        >
+                            <Palette className="mr-2 h-4 w-4" />
+                            Brand Kit
+                        </Button>
+                        <Button
+                            variant="ghost"
+                            className={cn(
+                                "w-full justify-start text-gray-300 hover:text-white hover:bg-white/10",
+                                isActive('/performance') && "bg-white/10 text-white"
+                            )}
+                            onClick={() => navigate('/performance')}
+                        >
+                            <TrendingUp className="mr-2 h-4 w-4" />
+                            Performance
+                        </Button>
+                        <Button
+                            variant="ghost"
+                            className={cn(
+                                "w-full justify-start text-gray-300 hover:text-white hover:bg-white/10",
+                                isActive('/templates') && "bg-white/10 text-white"
+                            )}
+                            onClick={() => navigate('/templates')}
+                        >
+                            <LayoutTemplate className="mr-2 h-4 w-4" />
+                            Templates
+                        </Button>
+                        <Button
+                            variant="ghost"
+                            className={cn(
+                                "w-full justify-start text-gray-300 hover:text-white hover:bg-white/10",
+                                isActive('/social-posts') && "bg-white/10 text-white"
+                            )}
+                            onClick={() => navigate('/social-posts')}
+                        >
+                            <Send className="mr-2 h-4 w-4" />
+                            Social Posts
                         </Button>
                     </div>
 

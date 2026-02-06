@@ -3,6 +3,7 @@ import { supabase, isSupabaseConfigured } from '@/integrations/supabase/client';
 import { logger } from '@/lib/logger';
 import { Session, User } from '@supabase/supabase-js';
 import { useNotifications, Notification } from '@/hooks/useNotifications';
+import { mockProfile } from '@/lib/mockData';
 
 interface Profile {
   id: string; // Internal profiles.id
@@ -43,23 +44,43 @@ interface AuthContextType {
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
+  const IS_DEMO_MODE = import.meta.env.VITE_DEMO_MODE === 'true';
+
   const [session, setSession] = useState<Session | null>(null);
   const [user, setUser] = useState<User | null>(null);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [loading, setLoading] = useState(true);
-  
+
   // Use the notifications hook with the current user ID
   const {
     notifications,
     unreadCount,
     markAsRead,
     refresh: refreshNotifications,
-  } = useNotifications({ 
-    userId: user?.id, 
-    showToastOnNew: true 
+  } = useNotifications({
+    userId: user?.id,
+    showToastOnNew: true
   });
 
-  if (!isSupabaseConfigured || !supabase) {
+  // In demo mode, set mock user immediately
+  useEffect(() => {
+    if (IS_DEMO_MODE) {
+      console.log('Demo mode: Using mock profile');
+      setUser({
+        id: mockProfile.userId,
+        email: mockProfile.email,
+        app_metadata: {},
+        user_metadata: {},
+        aud: 'authenticated',
+        created_at: mockProfile.created_at,
+      } as User);
+      setProfile(mockProfile as Profile);
+      setLoading(false);
+      return;
+    }
+  }, [IS_DEMO_MODE]);
+
+  if (!IS_DEMO_MODE && (!isSupabaseConfigured || !supabase)) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-white p-8">
         <div className="max-w-lg w-full border-2 border-black p-8 bg-white shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
